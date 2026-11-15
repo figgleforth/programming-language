@@ -32,7 +32,7 @@ class Texture_Test < Base_Test
 		end
 
 		module Vector2
-			def self.create(*) = :vector2
+			def self.create(*args) = args
 		end
 
 		class << self
@@ -58,6 +58,8 @@ class Texture_Test < Base_Test
 			def DrawTexturePro(*args) = calls << [:DrawTexturePro, args.first]
 			def UnloadTexture(*args) = calls << [:UnloadTexture, args.first]
 			def rlSetTexture(*args) = calls << [:rlSetTexture, args.first]
+			def DrawLineEx(*args) = calls << [:DrawLineEx, *args]
+			def DrawTriangle(*args) = calls << [:DrawTriangle, *args]
 		end
 	end
 
@@ -277,5 +279,25 @@ class Texture_Test < Base_Test
 			[texture.width, "`texture`"]
 		CODE
 		assert_equal [2, 'Texture(id: 7, width: 2, height: 2, mipmaps: 1, format: 7)'], out.values
+	end
+
+	def test_draw_line_ex_gets_both_points_and_the_thickness
+		Code.interp <<~CODE
+			#{RAYLIB}
+
+			Raylib.draw_line_ex([1, 2], Vector2(3, 4), 2.5, [1, 2, 3])
+		CODE
+		assert_equal [[:DrawLineEx, [1, 2], [3, 4], 2.5, :color]], Fake_Raylib.calls
+	end
+
+	# raylib draws nothing for corners that go clockwise on the screen, so both orders must reach it counter-clockwise.
+	def test_draw_triangle_gives_raylib_its_corners_counter_clockwise
+		Code.interp <<~CODE
+			#{RAYLIB}
+
+			Raylib.draw_triangle([10, 0], [0, 10], [20, 10], [1, 2, 3])
+			Raylib.draw_triangle([10, 0], [20, 10], [0, 10], [1, 2, 3])
+		CODE
+		assert_equal [[:DrawTriangle, [10, 0], [0, 10], [20, 10], :color]] * 2, Fake_Raylib.calls
 	end
 end

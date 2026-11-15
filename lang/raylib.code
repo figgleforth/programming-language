@@ -107,6 +107,12 @@ Raylib {
 	# Draws a line from (x1, y1) to (x2, y2).
 	Self.draw_line ( x1: Number, y1: Number, x2: Number, y2: Number, color: Array | Struct; @ruby )
 
+	# Draws a line from `start_point` to `end_point`, `thick` pixels wide.
+	Self.draw_line_ex ( start_point: Array | Struct, end_point: Array | Struct, thick: Number, color: Array | Struct; @ruby )
+
+	# Draws a filled triangle. The corners can come in any order.
+	Self.draw_triangle ( v1: Array | Struct, v2: Array | Struct, v3: Array | Struct, color: Array | Struct; @ruby )
+
 	# --- Text ---
 
 	# Draws text in the default font with its top-left corner at (x, y).

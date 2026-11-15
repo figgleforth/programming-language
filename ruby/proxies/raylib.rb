@@ -136,6 +136,18 @@ module Code
 			self.class.lib.DrawLine x1, y1, x2, y2, rgba(color)
 		end
 
+		def proxy_draw_line_ex start_point, end_point, thick, color
+			self.class.lib.DrawLineEx vector2(start_point), vector2(end_point), thick, rgba(color)
+		end
+
+		# raylib draws a triangle only when its corners go counter-clockwise on the screen, and draws nothing otherwise, so this puts them in that order.
+		def proxy_draw_triangle v1, v2, v3, color
+			a, b, c = [v1, v2, v3].map { it.values.first 2 }
+			b, c = c, b if (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0
+			vertex = self.class.lib::Vector2
+			self.class.lib.DrawTriangle vertex.create(*a), vertex.create(*b), vertex.create(*c), rgba(color)
+		end
+
 		# --- Text ---
 
 		def proxy_draw_text text, x, y, size, color
