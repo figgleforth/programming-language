@@ -670,6 +670,21 @@ class Parser_Test < Base_Test
 		assert_equal 'Transform', out.first.expressions.first.identifier.value
 	end
 
+	def test_a_composition_line_in_a_type_body
+		out = Code.parse 'Entity {
+			+ Transform
+			-Vec2
+		}'
+		first, second = out.first.expressions
+		assert_kind_of Code::Composition_Expr, first
+		assert_equal '+', first.operator.value
+		assert_nil first.target
+		assert_equal 'Transform', first.identifier.value
+		assert_kind_of Code::Composition_Expr, second
+		assert_equal '-', second.operator.value
+		assert_equal 'Vec2', second.identifier.value
+	end
+
 	def test_mixed_inline_compositions
 		out = Code.parse 'Xform + Transform - Vec2 + This {}'
 		assert_kind_of Code::Composition_Expr, out.first.expressions.first

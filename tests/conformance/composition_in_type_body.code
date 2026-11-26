@@ -1,0 +1,36 @@
+# A line `+ Name` or `- Name` in a type body composes the same as the head does.
+Thing1 {
+	one (;
+		1
+	)
+}
+
+Thing2 {
+	two (;
+		2
+	)
+}
+
+Thing3 {
+	three (;
+		3
+	)
+}
+
+Type + Thing1 {
+	+ Thing2
+	+Thing3
+}
+
+t := Type()
+@out t.one()                # out: 1
+@out t.two()                # out: 2
+@out t.three()              # out: 3
+@out Type =>= Thing3        # out: true
+
+Smaller + Thing1 + Thing2 {
+	- Thing2
+}
+
+@out Smaller =>= Thing2     # out: false
+@out Smaller().one()        # out: 1

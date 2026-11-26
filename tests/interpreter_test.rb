@@ -2042,6 +2042,34 @@ class Interpreter_Test < Base_Test
 		assert_equal [15, nil], out.values
 	end
 
+	def test_composition_lines_in_a_type_body
+		out = Code.interp "
+		Aa { a := 15 }
+		Bb { a := 16, b, }
+		Union {
+			# With or without space is valid
+			+ Aa
+			+Bb
+		}
+		u := Union()
+		<u.a, u.b>"
+		assert_equal [15, nil], out.values
+	end
+
+	def test_a_minus_line_in_a_type_body_removes_members
+		out = Code.interp "
+		Flying { fly (; 'flap' ) }
+		Swimming { swim (; 'paddle' ) }
+		Duck + Swimming {
+			+ Flying
+			- Swimming
+		}
+		flies := Duck =>= Flying
+		swims := Duck =>= Swimming
+		<flies, swims, Duck().fly()>"
+		assert_equal [true, false, 'flap'], out.values
+	end
+
 	def test_routes
 		out = Code.interp 'get://some/thing/:id ( id;
 			do_something()

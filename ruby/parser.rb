@@ -1033,7 +1033,12 @@ module Code
 			reduce_newlines
 
 			until curr?('}')
-				it.expressions << parse_expression
+				# A body line `+ Flying` or `- Swimming` composes the same as the head does, at its place in the body.
+				it.expressions << if curr?(MEMBER_COMPOSITION_OPERATORS, TYPE_IDENTIFIER)
+					parse_composition_expr
+				else
+					parse_expression
+				end
 				reduce_newlines
 			end
 

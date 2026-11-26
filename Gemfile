@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '4.0.0'
+ruby '~> 4.0.0' # any 4.0.x: CI gets the newest 4.0 release, and .ruby-version picks the local one
 
 # Runtime
 gem 'webrick', '~> 1.9'

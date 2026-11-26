@@ -339,7 +339,7 @@ Composition changes the *members* of a type:
 1. `+` adds the members of a type
 2. `-` removes the members of a type
 
-They work in a declaration head (`Type + Other { }`, `Type + Other <>`), in a body (`Self += Other`, see below), and in a value: `x := A + B` gives a new, anonymous composed type. A chain runs left to right, with no precedence between `+` and `-`.
+They work in a declaration head (`Type + Other { }`, `Type + Other <>`), in a body (`+ Other` or `Self += Other`, see below), and in a value: `x := A + B` gives a new, anonymous composed type. A chain runs left to right, with no precedence between `+` and `-`.
 
 An anonymous type has no name, so the `@name` of its instances is `nil`. To give the result a name, declare it with a head instead: `Type_Base + Type + Base {}`, not `x := Type + Base`. In a body, a bare `Self` is the type, so `x := Self + Base` works too, and gives each instance a new anonymous type.
 
@@ -435,7 +435,23 @@ A type's own `{}` body always wins over anything pulled in by composition, whate
 
 ### Composing in a Body
 
-`Self += Other` and `Self -= Other` compose from inside a type. They work anywhere in a body, inside `if` and `for` too, and they run in place.
+A line `+ Other` or `- Other` in a type body composes the same as the head does. The space after the operator is optional. Each line runs at its place in the body:
+
+```code
+Thing1 { one (; 1 ) }
+Thing2 { two (; 2 ) }
+Thing3 { three (; 3 ) }
+
+Type + Thing1 {
+    + Thing2
+    +Thing3
+}
+
+Type().three()   # 3
+Type =>= Thing3  # true
+```
+
+`Self += Other` and `Self -= Other` compose from inside a type too. They work anywhere in a body, inside `if` and `for` too, and they run in place.
 
 1. A body runs on the type when it is declared, then again on each instance as it is built. So `Self += Other` at the top of a body is the same as `Type + Other {}`
 2. A condition can be true for one instance only. Then only that instance gets the members and the type, as with Ruby's `extend`. The type itself does not change
