@@ -93,6 +93,7 @@ class Grid_Test < Base_Test
 
 	# A program can have its own Grid, as sandbox/hexagons does, so only an explicit load brings this one in.
 	def test_raylib_leaves_the_name_grid_to_the_program
+		real_raylib
 		assert_equal 3, Code.interp("@load 'lang/raylib'\n\nGrid <size: Int>\nGrid(3).size")
 	end
 

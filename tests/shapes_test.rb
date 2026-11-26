@@ -64,6 +64,11 @@ class Shapes_Test < Base_Test
 	end
 
 	def test_shapes_load_with_raylib_in_either_order
+		begin
+			Code::Raylib.lib
+		rescue LoadError, StandardError => error
+			skip "needs raylib-bindings: #{error.message}"
+		end
 		assert_equal 2, Code.interp("@load 'lang/shapes'\n@load 'lang/raylib'\n\nPoint(1, 2).y")
 		assert_equal 2, Code.interp("@load 'lang/raylib'\n@load 'lang/shapes'\n\nPoint(1, 2).y")
 	end

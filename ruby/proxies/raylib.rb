@@ -27,6 +27,8 @@ module Code
 				raygui_libpath: "#{gem_lib_path}raygui.#{arch}.#{extension}",
 				physac_libpath: "#{gem_lib_path}physac.#{arch}.#{extension}"
 			)
+			# The gem only warns when the native library does not load (for example, with no libOpenGL), and leaves ::Raylib with no functions.
+			raise "Raylib's native library did not load -- see the warning above" unless ::Raylib.respond_to? :InitWindow
 			@lib = ::Raylib
 		end
 
