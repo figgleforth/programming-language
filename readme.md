@@ -7,15 +7,11 @@ This readme is a short tour of the language. The reference is the complete descr
 
 [Learn by example](examples/readme.md) · [Read the reference](reference.md) · [Edit the language](ruby/readme.md)
 
+The [Ruby source](ruby) code is written with LLMs and is the sandbox for the language. 
 
-> [!NOTE]
-> The goal is a language for web development, with routes, HTML, and a database built in.
->
-> I wrote everything myself until late November 2025. Since then, I direct a single Claude Code agent to write features and tests.
->
-> I continue designing the language and write features when they interest me.
->
-> Once the syntax and features reach some state, I plan to rewrite everything in Odin by hand again.
+The [Odin source](odin) code is without without LLMs because I want to learn Odin.
+
+---
 
 ```sh
 # Needs Ruby 4.0.0 and Bundler.
