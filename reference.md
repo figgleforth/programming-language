@@ -19,7 +19,7 @@ tested? := false
 3. The arguments are declared before the arguments/body delimiter `;`
 4. The body comes after the arguments/body delimiter `;`
 5. The last expression is the return value
-6. Return early using `return` keyword
+6. Return early using `return` keyword. A bare `return` before `if`/`unless`/`while`/`until` is a postfix condition: `return if done` returns nil when `done` holds
 
 ```code
 # func_name ( [args]; [body] )
@@ -1013,6 +1013,7 @@ arr.0               # 1 (dot notation)
 
 arr.push(6)         # Add to end
 arr.pop()           # Remove from end
+arr.clear()         # Remove every value, in place
 arr.length()        # 5
 arr.count()         # 5 (the same as length)
 arr.count(3)        # 1 (how many values are == 3)

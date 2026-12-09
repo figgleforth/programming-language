@@ -31,13 +31,14 @@ Member {
 		end
 
 		if compact
-			return if name and has_value
+			compact_text := if name and has_value
 				"`name`=`displayed_value`"
 			elsif name and not has_value
 				name
 			elsif has_value
 				displayed_value
 			end
+			return compact_text
 		end
 
 		if name

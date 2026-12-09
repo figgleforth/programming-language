@@ -2163,6 +2163,45 @@ class Regression_Test < Base_Test
 		end
 	end
 
+	def test_a_bare_return_before_a_postfix_condition
+		out = Code.interp <<~CODE
+			when_zero ( x;
+				return if x == 0
+				'other'
+			)
+
+			when_falsy ( x;
+				return unless x
+				'truthy'
+			)
+
+			[when_zero(0), when_zero(1), when_falsy(false), when_falsy(true)]
+		CODE
+		assert_equal [nil, 'other', nil, 'truthy'], out.values
+	end
+
+	def test_clear_empties_an_array_in_place
+		out = Code.interp <<~CODE
+			items := [1, 2, 3]
+			same  := items
+			given := items.clear()
+			kept? := given.@object_id == items.@object_id
+			<items.count(), same.count(), kept?>
+		CODE
+		assert_equal [0, 0, true], out.values
+	end
+
+	def test_a_cleared_array_key_is_still_found
+		out = Code.interp <<~CODE
+			key  := [1, 2]
+			dict := {}
+			dict[key] = 'found'
+			key.clear()
+			dict[[]]
+		CODE
+		assert_equal 'found', out
+	end
+
 	# A function found through a splat was bound to the scope that splats it, so a static `@ruby` method looked for its proxy there.
 	def test_a_static_ruby_method_reached_through_a_splat_finds_its_proxy
 		assert_equal 4, Code.interp("{\n\t@splatr Buffer\n\tsize_of(:u32)\n}")

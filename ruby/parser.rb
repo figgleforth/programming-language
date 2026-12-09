@@ -1889,7 +1889,8 @@ module Code
 			if prefix
 				expr = Code::Prefix_Expr.new.tap do |it|
 					it.operator   = expr
-					it.expression = parse_expression(precedence_for(it.operator.value, 'prefix'))
+					# A bare `return` before a postfix condition (`return if done`) has no value, so the condition stays for #complete_expression below.
+					it.expression = parse_expression(precedence_for(it.operator.value, 'prefix')) unless it.operator.value == 'return' && curr?(%w(if while unless until))
 					# `it.expression` can be nil -- a bare `return`/`not` with nothing following.
 					set_expr_location it, it.operator, it.expression || it.operator
 				end

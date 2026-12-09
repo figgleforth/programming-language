@@ -88,6 +88,12 @@ module Code
 			values.concat other_array.values
 		end
 
+		# Gives the same Array, as Ruby's own clear does.
+		def proxy_clear
+			values.clear
+			self
+		end
+
 		def proxy_flatten depth = -1
 			# Unwrap every nested Code::Array, not only the top level, since Ruby's own flatten cannot look inside a Code::Array.
 			unwrap     = ->(items) { items.map { |v| v.is_a?(Code::Array) ? unwrap.(v.values) : v } }
@@ -168,7 +174,7 @@ module Code
 
 	class Array
 		# Each of these changes the values in place, so the Array may be a Dictionary key now under its old hash (Dictionary#find_key).
-		%i[proxy_push proxy_pop proxy_shift proxy_prepend proxy_delete_at proxy_delete proxy_insert proxy_concat proxy_set].each do |name|
+		%i[proxy_push proxy_pop proxy_shift proxy_prepend proxy_delete_at proxy_delete proxy_insert proxy_concat proxy_set proxy_clear].each do |name|
 			changes_values = instance_method name
 			define_method name do |*args, &block|
 				Code::Dictionary.key_changed!

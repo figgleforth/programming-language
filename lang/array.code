@@ -47,6 +47,7 @@ Array {
 	)
 	delete_at ( index: Int; @ruby )
 	delete ( object_to_delete: Any; @ruby )
+	clear (; @ruby ) # removes every value, in place, and returns the Array
 
 	# get one random item
 	random (; @ruby )
